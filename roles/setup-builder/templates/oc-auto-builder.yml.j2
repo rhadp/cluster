@@ -15,9 +15,10 @@ metadata:
 spec:
   osBuilds:
     enabled: true
+    
     pvcSize: "40Gi"
+    
     useMemoryVolumes: true
-    useMemoryContainerStorage: true
     memoryVolumeSize: "16Gi"
 
     nodeSelector:
@@ -26,7 +27,6 @@ spec:
   buildAPI:
     authentication:
       clientId: "caib-cli"
-
       internal:
         prefix: "internal:"
 
