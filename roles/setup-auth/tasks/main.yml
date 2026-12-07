@@ -39,7 +39,6 @@
   template:
     src: "htpasswd.j2"
     dest: "roles/setup-auth/files/users.htpasswd"
-    owner: "{{ ansible_user_id }}"
     mode: 0664
 
 - name: create htpasswd secret from htpasswd file
