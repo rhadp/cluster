@@ -64,4 +64,24 @@ The node returned to `Ready` within a few minutes. The pending pods were
 scheduled and `kube-apiserver` rolled out a new revision. Retry login once
 `authentication` reports `Available=True`.
 
+#### Intermittent `Unauthorized` during the kube-apiserver rollout
+
+After the node returns, `kube-apiserver` rolls out a new revision across the
+masters one at a time (`oc get co kube-apiserver` shows
+`NodeInstallerProgressing: N nodes are at revision X`). Until it finishes,
+`oc login` / `oc login --web` can succeed and the next command still fail
+with `error: You must be logged in to the server (Unauthorized)`.
+
+The token is valid. A restarting apiserver instance is briefly reachable
+through the API load balancer before its token check is ready, so a few
+requests fail during each restart (in one test, 1 of 20 `oc whoami` calls
+failed). Rerun the command; there is no need to log in again. This stops
+once `kube-apiserver` is no longer `Progressing`.
+
+`oc login` with the installer kubeconfig
+(`~/.openshift/<cluster_name>-<cloud>/auth/kubeconfig`) adds a token context
+and makes it current. To get back to the `system:admin` client certificate,
+which doesn't depend on OAuth, use `oc ... --context admin` or
+`oc config use-context admin`.
+
 Repeat this after any restart while the cluster is less than ~24h old.
