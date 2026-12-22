@@ -37,14 +37,9 @@
       include_role:
         name: roles/setup-auth
 
-    - name: prepare the platform
+    - name: finish setting up the cluster
       include_role:
-        name: roles/prepare-platform
-
-    - name: setup the cde
-      when: platform_deploy_devspaces | bool == true
-      include_role:
-        name: roles/setup-cde
+        name: roles/finish-setup
 
     - name: show web console url
       debug:

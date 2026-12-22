@@ -1,5 +1,0 @@
----
-# defaults
-
-# platform overrides
-jumpstarter_image: "quay.io/jumpstarter-dev/jumpstarter-controller:0.10.0-rc.1" # TODO: Change to "latest" once a new operator release is available 

@@ -17,19 +17,13 @@ hacking.md
 .claude/**
 
 # temporary local files
-tmp/
-venv/
-.cache/
+/tmp/
+/venv/
+/.cache/
 .DS_Store
-.vscode/
-.idea/
-.pytest_cache/
-.pytest_cache/v/
-.pytest_cache/v/cache/
-.pytest_cache/v/cache/lastfailed
-.pytest_cache/v/cache/nodeids
-.pytest_cache/v/cache/stepcache
-.pytest_cache/v/cache/stepcache
+/.vscode/
+/.idea/
+/.pytest_cache/
 
 # binaries
 bin/openshift-install-*
