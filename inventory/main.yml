@@ -41,6 +41,7 @@ all:
     gcp_default_region: "{{ lookup('env', 'GCP_DEFAULT_REGION') }}"
 
     # authentication configuration
+    platform_keycloak_namespace: "keycloak"
     keycloak_db_user: "{{ lookup('env', 'KEYCLOAK_DB_USER') | default('admin', true) }}"
     keycloak_db_password: "{{ lookup('env', 'KEYCLOAK_DB_PASSWORD') | default('openshift', true) }}"
     keycloak_client_secret: "{{ lookup('env', 'KEYCLOAK_CLIENT_SECRET') | default('openshiftkc', true) }}"
@@ -57,9 +58,31 @@ all:
     default_nobody_user: "{{ lookup('env', 'DEFAULT_NOBODY_USER') | default('nobody', true) }}"
     default_nobody_password: "{{ lookup('env', 'DEFAULT_NOBODY_PASSWORD') | default('noone', true) }}"
 
+    # gitops namespace
+    gitops_namespace: "openshift-gitops"
+
+    # default repo for all the GitOps apps
+    platform_gitops_repo_url: "https://github.com/rhadp/manifests"
+    platform_gitops_repo_revision: "main"
+
+    # cluster admin group
+    cluster_admin_group: "cluster-admins"
+    
+    # default platform groups
+    platform_admin_group: "platform-admins"
+    platform_user_group: "platform-users"
+
+    # default jumpstarter groups
+    jumpstarter_admin_group: "jumpstarter-admins"
+    jumpstarter_user_group: "jumpstarter-users"
+
     #
     # misc configuration needed during the cluster deployment
     #
+
+    # remove the kubeadmin user and the self-provisioning role
+    remove_kubeadmin: true
+    remove_self_provisioning: true
 
     # default name of the openshift-install binary
     installer_binary: "openshift-install"
